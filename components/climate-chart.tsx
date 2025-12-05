@@ -1,6 +1,6 @@
 "use client"
 
-import { ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts"
+import { ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
 
 interface ClimateData {
   name: string
@@ -18,12 +18,7 @@ export default function ClimateChart({ data }: ClimateChartProps) {
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 10, right: 0, left: 0, bottom: 10 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(6, 182, 212, 0.1)" />
-          <XAxis
-            dataKey="name"
-            stroke="#94a3b8"
-            tick={{ fill: "#94a3b8", fontSize: 12 }}
-            label={{ value: "月", position: "insideBottom", offset: -5, fill: "#94a3b8" }}
-          />
+          <XAxis dataKey="name" stroke="#94a3b8" tick={{ fill: "#94a3b8", fontSize: 12 }} />
           <YAxis
             yAxisId="left"
             stroke="#06b6d4"
@@ -48,7 +43,6 @@ export default function ClimateChart({ data }: ClimateChartProps) {
             }}
             labelStyle={{ color: "#06b6d4" }}
           />
-          <Legend wrapperStyle={{ paddingTop: "10px" }} iconType="circle" />
           <Bar yAxisId="left" dataKey="rain" fill="rgba(6, 182, 212, 0.6)" name="降水量 (mm)" radius={[4, 4, 0, 0]} />
           <Line
             yAxisId="right"

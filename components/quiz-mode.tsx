@@ -54,74 +54,70 @@ export default function QuizMode() {
         <h2 className="text-sm font-bold text-center text-balance flex-shrink-0">この都市の気候区分は？</h2>
 
         <div className="p-2 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-lg border border-primary/30 flex-shrink-0">
-          <p className="text-base sm:text-lg font-bold text-center">{currentQuestion.city}</p>
+          <p className="text-base sm:text-lg font-bold text-center">？？？</p>
         </div>
 
-        <div className="w-full h-[55vh] min-h-[300px] my-2">
+        <div className="w-full h-[45vh] min-h-[280px] my-2">
           <ClimateChart data={currentQuestion.data} />
         </div>
 
-        <div className="grid grid-cols-2 gap-2 flex-shrink-0">
-          {shuffledOptions.map((option) => (
-            <button
-              key={option}
-              onClick={() => handleAnswer(option)}
-              disabled={selectedAnswer !== null}
-              className={`h-11 rounded-lg font-bold text-base transition-all border-2 ${
-                selectedAnswer === option
-                  ? isCorrect
-                    ? "bg-green-500/20 border-green-500 text-green-400"
-                    : "bg-red-500/20 border-red-500 text-red-400"
-                  : selectedAnswer && option === currentQuestion.answer
-                    ? "bg-green-500/20 border-green-500 text-green-400"
-                    : "glass border-border/50 hover:border-primary/50"
-              } ${selectedAnswer ? "cursor-not-allowed" : "hover:scale-105 active:scale-95"}`}
+        {!showExplanation ? (
+          <div className="grid grid-cols-2 gap-2 flex-shrink-0 animate-in fade-in duration-300">
+            {shuffledOptions.map((option) => (
+              <button
+                key={option}
+                onClick={() => handleAnswer(option)}
+                disabled={selectedAnswer !== null}
+                className={`h-11 rounded-lg font-bold text-base transition-all border-2 ${
+                  selectedAnswer === option
+                    ? isCorrect
+                      ? "bg-green-500/20 border-green-500 text-green-400"
+                      : "bg-red-500/20 border-red-500 text-red-400"
+                    : selectedAnswer && option === currentQuestion.answer
+                      ? "bg-green-500/20 border-green-500 text-green-400"
+                      : "glass border-border/50 hover:border-primary/50"
+                } ${selectedAnswer ? "cursor-not-allowed" : "hover:scale-105 active:scale-95"}`}
+              >
+                <div className="flex items-center justify-center gap-2">
+                  {selectedAnswer === option && (
+                    <div className="animate-in zoom-in-0 spin-in-180 duration-300">
+                      {isCorrect ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
+                    </div>
+                  )}
+                  {selectedAnswer && option === currentQuestion.answer && selectedAnswer !== option && (
+                    <div className="animate-in zoom-in-0 spin-in-180 duration-300">
+                      <Check className="w-4 h-4" />
+                    </div>
+                  )}
+                  <span>{option}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="flex-shrink-0 flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div
+              className={`rounded-xl p-4 border-2 max-h-[140px] overflow-y-auto ${
+                isCorrect ? "bg-green-500/10 border-green-500/50 neon-glow" : "bg-red-500/10 border-red-500/50"
+              }`}
             >
-              <div className="flex items-center justify-center gap-2">
-                {selectedAnswer === option && (
-                  <div className="animate-in zoom-in-0 spin-in-180 duration-300">
-                    {isCorrect ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
-                  </div>
-                )}
-                {selectedAnswer && option === currentQuestion.answer && selectedAnswer !== option && (
-                  <div className="animate-in zoom-in-0 spin-in-180 duration-300">
-                    <Check className="w-4 h-4" />
-                  </div>
-                )}
-                <span>{option}</span>
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {showExplanation && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-        >
-          <div
-            className={`glass rounded-2xl p-5 max-w-lg w-full border-2 animate-modal-entry ${
-              isCorrect ? "border-green-500/50 neon-glow" : "border-red-500/50"
-            }`}
-          >
-            <div className="mb-4">
-              <h3 className={`text-xl font-bold mb-2 ${isCorrect ? "text-green-400" : "text-red-400"}`}>
+              <h3 className={`text-base font-bold mb-2 ${isCorrect ? "text-green-400" : "text-red-400"}`}>
                 {isCorrect ? "✓ 正解！" : "✗ 不正解"}
               </h3>
-              <p className="text-sm text-foreground/90 leading-relaxed">{currentQuestion.description}</p>
+              <p className="text-sm font-bold mb-2 text-cyan-400">この都市は「{currentQuestion.city}」でした</p>
+              <p className="text-xs text-foreground/90 leading-relaxed">{currentQuestion.description}</p>
             </div>
 
             <button
               onClick={handleNext}
-              className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold flex items-center justify-center gap-2 neon-glow hover:opacity-90 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="w-full py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold flex items-center justify-center gap-2 neon-glow hover:opacity-90 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>次の問題へ</span>
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }
